@@ -1,5 +1,111 @@
 # 202430113 안지혜
 
+## 2026.11.25 (Week 13)
+### Fetch
+- fetch() 함수는 브라우저의 fetch API 로 HTTP 요청을 보낼 때 사옹된다.
+- 기본적으로 GET 방식으로 요청을 수행
+- 첫 번째 인자로 요청할 URL, 두 번째 인자로 요청 옵션을 전달
+  - 옵션: method, header, body etc...
+- Promise<Response> 객체 반환
+  - 응답이 도착하면 then()을 통해 결과를 처리한다.
+  - 성공적으로 응답이 도착하면 resolve() 함수 호출
+  - Promise는 네트워크 요청이 완료되면 resolve(성공)
+- HTTP 상태 코드가 4xx/5xxㅇ 이어도, Promise는 reject(오류)되지 않음
+- 네트워크 에러가 아니라면 무조건 **resolve**
+- 따라서 404, 500 등의 오류를 처리하려면 **예외처리가 별도로 필요** 
+
+#### .then((res) => ...)
+- fetch가 반환한 Promise 객체가 .then() 메서드 보유
+- Promise 객체가 **resolve()되면, .then()의 callback 함수 실행**
+  - res는 서버에서 반환된 Promise 객체
+- Promise 객체는 status, 
+- res.ok는 상태 코드가 200-299인지 Boolean으로 알려 준다.
+- res.status는 숫자로 알려 준다. ex) 200, 404
+- fetch와 마찬가지로 **예외처리 별도로 해야 함**
+
+#### Promise<Response>
+
+- `Promise`는 비동기 작업의 결과를 나타내는 JavaScript 객체
+- `fetch()`는 HTTP 요청을 보내고 `Promise<Response>`를 반환
+- `Response`는 서버의 HTTP 응답 정보를 담고 있는 객체
+  - `status`: HTTP 상태 코드
+  - `headers`: 응답 헤더
+  - `body`: 응답 본문
+- Promise는 세 가지 상태를 가짐
+  - `pending`: 작업 진행 중
+  - `fulfilled`: 작업 성공
+  - `rejected`: 작업 실패
+- `then()`은 Promise가 성공적으로 완료되었을 때 실행
+- `catch()`는 Promise가 거부되었을 때 오류 처리
+
+#### res.json()
+
+- `res.json()`은 Response의 body를 읽어 JSON 데이터를 JavaScript 객체로 변환하는 비동기 메서드
+- JSON 데이터를 파싱하는 과정도 비동기이므로 Promise를 반환
+- 파싱이 완료되면 `resolve`, 실패하면 `reject`
+- `then()`이나 `await`을 통해 변환된 데이터를 사용할 수 있음
+- Response의 body는 기본적으로 한 번만 읽을 수 있음
+  - `res.json()`과 `res.text()`를 동일한 응답에서 중복 호출할 수 없음
+- JSON 형식이 잘못된 경우 별도의 예외 처리 필요
+
+```js
+function getPosts() {
+  return fetch("https://jsonplaceholder.typicode.com/posts")
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP Error: ${res.status}`);
+      }
+      return res.json();
+    })
+    .then((data) => {
+      console.log(data);
+      return data;
+    })
+    .catch((error) => {
+      console.error(error);
+    });
+}
+```
+
+- `return res.json()`을 통해 파싱 결과를 다음 `then()`으로 전달
+- `return`을 생략하면 다음 단계에서 데이터를 받을 수 없음
+
+### Suspense Component
+
+`Suspense`는 비동기 작업으로 인해 컴포넌트의 렌더링이 지연될 때, 임시 UI를 보여주는 React 기능이다.
+
+데이터 로딩이나 컴포넌트의 동적 import 등에 활용할 수 있음.
+
+#### Suspense의 주요 기능
+
+- 컴포넌트가 렌더링을 완료할 때까지 대체 UI(`fallback`) 표시
+- 필요한 작업이 완료되면 실제 UI로 자동 전환
+- 로딩 중에도 사용자에게 시각적인 피드백 제공
+- `import { Suspense } from "react"`로 사용
+
+```tsx
+import { Suspense } from "react";
+
+export default function Page() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <Posts />
+    </Suspense>
+  );
+}
+```
+
+- `fallback`: 실제 컴포넌트가 준비되기 전 표시할 UI
+- `<Posts />`: 로딩이 완료되면 표시할 컴포넌트
+- 하나의 Suspense 내부에 여러 컴포넌트가 있으면 필요한 작업이 모두 준비될 때 함께 표시
+- 여러 Suspense를 사용하면 컴포넌트별 로딩 상태를 독립적으로 관리 가능
+
+즉, `Suspense`는 화면 전체의 로딩을 기다리지 않고 필요한 부분에 로딩 UI를 제공하여 사용자 경험을 개선하는 역할을 한다.
+
+
+
+---
+
 ## 2026.11.18 (Week 12)
 
 ### Fetching Data
