@@ -1,5 +1,55 @@
 # 202430113 안지혜
 
+## 2026.12.02 (Week 14)
+
+### Next.js의 스타일 적용 방식
+
+Next.js에서는 다양한 CSS 스타일링 방식을 지원하며, 프로젝트의 구조나 개발 목적에 따라 적절한 방식을 선택할 수 있음.
+
+#### Tailwind CSS
+- Utility Class 기반의 CSS 프레임워크
+- 별도의 CSS 작성 없이 `className`을 통해 스타일 적용
+- 일관된 디자인 구성과 빠른 UI 개발에 유용함
+
+#### CSS Modules
+- `.module.css` 확장자를 사용하는 스타일링 방식
+- 컴포넌트 단위로 CSS를 적용하여 클래스 이름 충돌 방지
+- 스타일을 독립적으로 관리할 수 있어 유지보수에 용이함
+
+#### Global CSS
+- 애플리케이션 전체에 공통으로 적용되는 CSS
+- 기본적으로 `globals.css` 파일을 사용
+- 글꼴, 배경색, 기본 여백 등의 공통 스타일 정의
+- Root Layout에서 import하여 사용 가능
+
+#### External Stylesheets
+- 외부 CSS 스타일시트를 가져와 사용하는 방식
+- 외부 라이브러리에서 제공하는 CSS를 import하여 사용 가능
+
+#### Sass
+- 기존 CSS의 기능을 확장한 CSS 전처리기
+- 변수, 중첩 구조, Mixin 등의 기능 제공
+- `.scss`, `.sass` 확장자를 사용
+
+#### CSS-in-JS
+- JavaScript 코드 내부에서 CSS 스타일을 정의하는 방식
+- 컴포넌트의 상태나 props에 따라 동적으로 스타일 변경 가능
+- 대표적인 라이브러리로 Styled-components, Emotion 등이 있음
+
+### 스타일링 방식 비교
+
+| 스타일링 방식 | 주요 특징 |
+|---|---|
+| Tailwind CSS | Utility Class 기반의 스타일 적용 |
+| CSS Modules | 컴포넌트별 독립적인 스타일 관리 |
+| Global CSS | 전체 페이지에 공통 스타일 적용 |
+| External Stylesheets | 외부 CSS 활용 |
+| Sass | 변수 및 중첩 등 CSS 기능 확장 |
+| CSS-in-JS | JavaScript 기반의 동적 스타일 적용 |
+
+
+---
+
 ## 2026.11.25 (Week 13)
 ### Fetch
 - fetch() 함수는 브라우저의 fetch API 로 HTTP 요청을 보낼 때 사옹된다.
